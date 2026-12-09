@@ -68,7 +68,7 @@ export function Hero() {
           <br />
           <em>A little room to play.</em>
         </p>
-        <p className="intro-description">I build the systems behind everyday experiences.</p>
+        <p className="intro-description">I build production systems and use AI to ship them faster.</p>
       </div>
 
       <div className="scene-area">
@@ -83,7 +83,7 @@ export function Hero() {
 
         <div className="scene-corner">
           <span className="scene-index">THE PLAYGROUND</span>
-          <span>SIX OBJECTS. ONE CURIOUS ENGINEER.</span>
+          <span>SIX OBJECTS. ONE AI-AUGMENTED ENGINEER.</span>
         </div>
 
         <ControlCluster

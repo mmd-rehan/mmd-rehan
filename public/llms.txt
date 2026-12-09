@@ -1,14 +1,16 @@
 # Muhammad Rehan
 
-> Full-stack software engineer based in Dubai, UAE, with 7+ years building
-> production systems across healthcare, aviation, mining infrastructure and
-> logistics.
+> Software engineer based in Dubai, UAE, with 7+ years building production
+> systems across healthcare, aviation, fintech infrastructure and logistics.
+> Uses AI-powered tools and LLM integration as a core part of the development
+> process.
 
 ## Summary
 
 - **Role**: Software Engineer, Full-Stack at Gulf Agency Company (2024–present)
 - **Location**: Dubai, United Arab Emirates
-- **Core stack**: React, Angular, TypeScript, Node.js, NestJS, SQL, MongoDB
+- **Core stack**: React, Angular, TypeScript, Node.js, Python, Next.js, SQL, MongoDB
+- **AI & Automation**: LLM integration (Claude, GPT, Gemini), AI agent workflows, prompt engineering, AI-augmented development
 - **Delivery**: Docker, Kubernetes, AWS, CI/CD, Nginx
 - **Education**: BSc Computer Science, COMSATS (2018)
 
@@ -19,6 +21,8 @@ for clients in Dubai, the UAE and beyond.
 
 - Web applications: dashboards, portals, booking flows and admin tools
   (Angular, React, TypeScript, Node.js).
+- AI-augmented development: integrating LLMs and AI agents into existing
+  systems and workflows, building with AI-powered tools to ship faster.
 - Websites: fast, search-ready sites that work well on phones.
 - Custom systems and integrations: APIs, microservices, payments, HL7
   healthcare data, POS and inventory, Kafka and RabbitMQ.
@@ -34,7 +38,8 @@ To start a project, email hi@mmd-rehan.com.
 ## Experience
 
 - **Gulf Agency Company** (2024–present) — React and Angular applications for
-  shipping and logistics; APIs, SQL, CI/CD and release management.
+  shipping and logistics; APIs, SQL, CI/CD and release management. Leads
+  internal AI learning sessions and uses LLM-powered tools daily.
 - **Phoenix Group** (2023–2024) — Senior Software Engineer. Miner monitoring,
   operational dashboards and APIs; Kubernetes and CI/CD reliability work.
 - **Amadeus** (2021–2023) — Airline booking and servicing flows, including
@@ -44,23 +49,32 @@ To start a project, email hi@mmd-rehan.com.
 
 ## Recognition
 
+- Giant Pumpkin Award, GAC Group IT Year-End Party (2026) — for picking up
+  new skills and growing the most that year.
+- Winner, Hack for Humanity | Summer 2026 — Prescriptionly (Devpost).
 - Guinness World Records title as a participant in the Kanz AI Hackathon.
 - 2nd runner-up, Hack2Hire 2.0 (HCLTech), 2025.
 
 ## Certificates
 
+- Docker: Your First Project, LinkedIn Learning, 2026.
 - Learning Docker, LinkedIn Learning, 2026.
+- MongoDB CRUD Operations in Node.js, MongoDB Inc., 2025.
+- MongoDB Aggregation with Node.js, MongoDB Inc., 2025.
+- Angular: The Complete Guide, Udemy, 2025.
 
 ## Independent projects
 
-- [FixCors](https://fixcors.com): CORS proxy utility for developers.
-- [NoBoxTV](https://noboxtv.com): browser-based IPTV player, NestJS + HLS.
 - [BulkGen](https://bulkgen.mmd-rehan.com): free, open-source (MIT) Chrome
   extension that runs bulk AI video generation in Google Flow, with a managed
   render queue, credit cap, retries, resume after reload and ordered downloads.
 - [Prescriptionly](https://github.com/Prescriptionly/app): open-source personal
   medical wallet to store prescriptions, track medication taken and share
   medication history (React, Node.js, Prisma, MySQL).
+- [SynthSpeech](https://github.com/mmd-rehan/synth-speech): open-source desktop
+  app (Tauri + Rust + React) for running Whisper speech models locally.
+- [FixCors](https://fixcors.com): CORS proxy utility for developers.
+- [NoBoxTV](https://noboxtv.com): browser-based IPTV player, NestJS + HLS.
 - [Textile POS](https://github.com/mmd-rehan/textile-pos): open-source POS and
   inventory for fabric retail.
 
