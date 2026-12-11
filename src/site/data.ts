@@ -16,7 +16,7 @@ export const ROLES: Role[] = [
     company: 'Gulf Agency Company',
     title: 'Software Engineer, Full-Stack',
     industry: 'Logistics',
-    body: 'Building React and Angular applications for shipping and logistics, with work extending into APIs, SQL, CI/CD, and release management. Leading the frontend side of active projects. Became the team's go-to for AI-augmented development, leading internal AI learning sessions and using LLM-powered tools daily to ship faster.',
+    body: `Building React and Angular applications for shipping and logistics, with work extending into APIs, SQL, CI/CD, and release management. Leading the frontend side of active projects. Became the team's go-to for AI-augmented development, leading internal AI learning sessions and using LLM-powered tools daily to ship faster.`,
     tags: ['React / Angular', 'TypeScript', 'AI-Augmented Dev', 'Docker'],
     open: true,
   },
