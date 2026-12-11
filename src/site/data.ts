@@ -16,8 +16,8 @@ export const ROLES: Role[] = [
     company: 'Gulf Agency Company',
     title: 'Software Engineer, Full-Stack',
     industry: 'Logistics',
-    body: 'Building React and Angular applications for shipping and logistics, with work extending into APIs, SQL, CI/CD, and release management. Leading the frontend side of active projects and collaborating with business analysts and clients.',
-    tags: ['React / Angular', 'TypeScript', 'Azure DevOps', 'Docker'],
+    body: 'Building React and Angular applications for shipping and logistics, with work extending into APIs, SQL, CI/CD, and release management. Leading the frontend side of active projects. Became the team's go-to for AI-augmented development, leading internal AI learning sessions and using LLM-powered tools daily to ship faster.',
+    tags: ['React / Angular', 'TypeScript', 'AI-Augmented Dev', 'Docker'],
     open: true,
   },
   {
@@ -52,9 +52,9 @@ export const ROLES: Role[] = [
 ]
 
 export const TOOLKIT = [
-  { group: 'Interfaces', items: ['React · Angular · TypeScript', 'Flutter · React Native'] },
-  { group: 'Systems', items: ['Node.js · NestJS · Express', 'SQL · MongoDB'] },
-  { group: 'Delivery', items: ['Docker · Kubernetes · AWS', 'CI/CD · Nginx'] },
+  { group: 'Interfaces', items: ['React · Angular · TypeScript', 'Next.js · Flutter'] },
+  { group: 'Systems', items: ['Node.js · Python · .NET', 'SQL · MongoDB'] },
+  { group: 'AI & Delivery', items: ['LLM Integration · AI Agents', 'Docker · Kubernetes · CI/CD'] },
 ]
 
 export const COMPANIES = [
@@ -200,7 +200,7 @@ export const JOURNEY: JourneyEntry[] = [
     end: 'PRESENT',
     company: 'Gulf Agency Company',
     role: 'Software Engineer · via TASC',
-    blurb: 'Enterprise frontends, reusable components, REST APIs, and integrations for logistics.',
+    blurb: 'Enterprise frontends, REST APIs, and AI-augmented development workflows for logistics.',
     industry: 'Logistics',
     current: true,
   },
