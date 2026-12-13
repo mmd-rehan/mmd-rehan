@@ -9,3 +9,6 @@ public/models/
 public/_tmp_view/
 .vercel
 .env*
+
+# source photos for the living portrait (the served webp files are in 640/ and 1024/)
+public/portrait/raw/

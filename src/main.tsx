@@ -1,12 +1,14 @@
 import React from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
-import Site from './site/Site'
-import './site/site.css'
+import { HeroSection } from './hero/HeroSection'
+import './hero/hero.css'
 
-const container = document.getElementById('root')!
+// index.html is the static cinematic page; only its hero is React. The build prerenders the
+// hero into #hero-root (scripts/prerender.mjs), so in production this hydrates that markup.
+const container = document.getElementById('hero-root')!
 const app = (
   <React.StrictMode>
-    <Site />
+    <HeroSection />
   </React.StrictMode>
 )
 
