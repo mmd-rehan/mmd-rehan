@@ -31,7 +31,7 @@ for clients in Dubai, the UAE and beyond.
   fixing slow or fragile deployments.
 - Cloud and DevOps: Docker, AWS, Azure DevOps CI/CD, Nginx.
 
-Service page: [Web app development in Dubai](https://www.mmd-rehan.com/web-app-development-dubai)
+Service page: [Web app development in Dubai](https://mmd-rehan.com/web-app-development-dubai)
 
 To start a project, email hi@mmd-rehan.com.
 
@@ -81,7 +81,7 @@ To start a project, email hi@mmd-rehan.com.
 
 ## Links
 
-- Site: https://www.mmd-rehan.com
+- Site: https://mmd-rehan.com
 - LinkedIn: https://www.linkedin.com/in/mmd-rehan
 - GitHub: https://github.com/mmd-rehan
 - Writing: https://medium.com/@mrrehan
