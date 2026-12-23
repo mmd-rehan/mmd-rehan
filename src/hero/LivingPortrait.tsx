@@ -1,5 +1,4 @@
 import { useEffect, useRef } from 'react'
-import { FadeIn } from './FadeIn'
 import { pictureUrl, startLivingPortrait } from './portraitEngine'
 
 /**
@@ -23,7 +22,7 @@ export function LivingPortrait() {
 
   return (
     <div className="hero-portrait-wrap" ref={wrapRef}>
-      <FadeIn className="hero-portrait-inner" delay={0.6} y={30}>
+      <div className="hero-portrait-inner">
         {/* the same picture the engine starts from, at the same size it will load */}
         <picture>
           <source media="(max-width: 759px)" srcSet={pictureUrl('rest', 640)} />
@@ -51,7 +50,7 @@ export function LivingPortrait() {
             <path className="grab" d="M10.500 17v-3.300a1.800 1.800 0 0 1 3.600 0V14v-1.800a1.800 1.800 0 0 1 3.600 0V14v-1.300a1.800 1.800 0 0 1 3.600 0V14v-.3a1.800 1.800 0 0 1 3.600 0v6.800c0 5-3.400 8.500-8.400 8.500-3.600 0-5.700-1.600-7.600-4.600l-2.300-3.700c-.6-1 .1-2.200 1.200-2.400 1-.2 1.900.2 2.700 1z" />
           </svg>
         </div>
-      </FadeIn>
+      </div>
     </div>
   )
 }
