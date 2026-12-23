@@ -1,23 +1,19 @@
 import { ContactButton } from './ContactButton'
-import { FadeIn } from './FadeIn'
 import { LivingPortrait } from './LivingPortrait'
 
 export function HeroSection() {
   return (
-    <section className="lp-hero" id="title" data-reel="Title sequence" data-year="2026" aria-label="Introduction">
-      <div className="lp-heading-clip">
-        <FadeIn as="h1" className="hero-heading lp-heading" delay={0.15} y={40}>
-          Hi, I&rsquo;m Rehan
-        </FadeIn>
-      </div>
+    <section className="lp-hero" id="title" aria-label="Introduction">
+      <h1 className="lp-heading">
+        <span>Hi, I&rsquo;m</span> <span>Rehan</span>
+      </h1>
 
       <div className="lp-bottom">
-        <FadeIn as="p" className="lp-line" delay={0.35} y={20}>
-          a software engineer building web and mobile products
-        </FadeIn>
-        <FadeIn delay={0.5} y={20}>
-          <ContactButton href="#credits" />
-        </FadeIn>
+        <p className="lp-line">
+          Software engineer in Dubai. I have built systems for airlines, clinics, shipping and
+          300,000 bitcoin miners.
+        </p>
+        <ContactButton href="#credits" label="Start a project" />
       </div>
 
       <LivingPortrait />

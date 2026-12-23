@@ -509,6 +509,9 @@ export function startLivingPortrait(els: PortraitElements): () => void {
     ready = true; tStart = performance.now(); last = tStart; raf = requestAnimationFrame(frame)
     const take = async (n: string) => { const img = await load(n); if (img) upload(n, img) }
     await take('closed'); await take('half')
+    // the other 56 weigh about 6 MB, so they wait for the rest of the page, and for someone who saves data they never load
+    if ((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) return
+    if (document.readyState !== 'complete') await new Promise(r => addEventListener('load', r, { once: true }))
     const names = PICTURES.filter(n => n !== 'rest' && n !== 'closed' && n !== 'half')
     let i = 0
     await Promise.all(Array.from({ length: 6 }, async () => { while (i < names.length && !disposed) await take(names[i++]) }))
