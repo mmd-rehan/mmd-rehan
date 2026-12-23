@@ -66,12 +66,13 @@
   touch-action: pan-y;
   -webkit-tap-highlight-color: transparent;
 }
-@media (max-width: 820px) and (orientation: portrait) {
-  .lp-hero { --type: 29vw; --head-top: calc(var(--bar) + env(safe-area-inset-top, 0px) + var(--type) * 1.56); }
+@media (max-width: 1100px) and (orientation: portrait) {
+  .lp-hero { --type: min(29vw, 15.5svh); --head-top: calc(var(--bar) + env(safe-area-inset-top, 0px) + var(--type) * 1.56); }
   .lp-heading { line-height: .94; }
   .lp-heading span { display: block; }
-  .hero-portrait-wrap { width: min(calc(100svh - var(--head-top) - 96px), 116vw); }
-  .lp-bottom { flex-direction: column; align-items: stretch; gap: 1rem; padding-top: 4rem; background: linear-gradient(transparent, var(--ink) 3.6rem); }
+  /* the text and button need 210px, and the chin ends at 93% of the picture, so it always clears them */
+  .hero-portrait-wrap { width: min(calc((100svh - var(--head-top) - 210px) / .93), 116vw); }
+  .lp-bottom { flex-direction: column; align-items: stretch; gap: 1rem; }
   .lp-line { max-width: 24em; }
   .contact-btn { text-align: center; }
 }
