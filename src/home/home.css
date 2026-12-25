@@ -210,11 +210,16 @@ ol, ul { margin: 0; padding: 0; list-style: none; }
 .svc { margin-top: clamp(40px, 5vw, 72px); display: grid; gap: 40px 56px; }
 .svc h3 { margin-bottom: 8px; }
 .svc p { max-width: 52ch; }
+.svc p + p { margin-top: 12px; }
 @media (min-width: 760px) { .svc { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1100px) {
   .svc { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .svc article:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: end; }
-  .svc article:first-child h3 { grid-column: span 2; margin: 0; font-size: clamp(2.6rem, 5.4vw, 4.8rem); line-height: .95; }
+  .svc article:is(:first-child, .talk) h3 { font-size: clamp(2.6rem, 5.4vw, 4.8rem); line-height: .95; }
+  .svc article:first-child h3 { grid-column: span 2; margin: 0; }
+  .svc .talk { grid-column: 1 / -1; margin-top: 32px; }
+  .svc .talk h3 { max-width: none; margin-bottom: 24px; }
+  .svc .talk p { max-width: 60ch; font-size: 1.25rem; }
 }
 
 /* ---- products ---- */

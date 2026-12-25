@@ -30,6 +30,9 @@ for clients in Dubai, the UAE and beyond.
 - Upgrades and rescues: monolith to microservices, live database migrations,
   fixing slow or fragile deployments.
 - Cloud and DevOps: Docker, AWS, Azure DevOps CI/CD, Nginx.
+- The app you can talk to: a one-time build and setup in the client's own
+  Claude, with the specs and prompts written for them, so they can change the
+  app later by chatting with it.
 
 Service page: [Web app development in Dubai](https://www.mmd-rehan.com/web-app-development-dubai)
 
