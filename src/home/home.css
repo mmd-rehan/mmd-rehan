@@ -19,8 +19,8 @@
   color-scheme: light;
 }
 * { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--bar) + 12px); background: var(--ink); }
-body { margin: 0; overflow-x: clip; background: var(--ink); color: var(--paper); font: 400 1.0625rem/1.55 Geist, ui-sans-serif, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-block: calc(var(--bar) + 12px) var(--notice, 0px); background: var(--ink); }
+body { margin: 0; padding-bottom: var(--notice, 0px); overflow-x: clip; background: var(--ink); color: var(--paper); font: 400 1.0625rem/1.55 Geist, ui-sans-serif, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
 @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 img { max-width: 100%; }
 a { color: inherit; text-underline-offset: .18em; text-decoration-thickness: 1px; }
@@ -64,6 +64,17 @@ ol, ul { margin: 0; padding: 0; list-style: none; }
 .switch input:focus-visible + i { outline: 3px solid currentColor; outline-offset: 3px; }
 .say { font-size: clamp(1.15rem, 1.7vw, 1.45rem); line-height: 1.35; font-weight: 500; max-width: 46ch; min-height: 2.7em; text-wrap: pretty; }
 
+/* ---- cookie notice ---- */
+/* public/cookie-notice.js adds the card and sets --notice, the height it takes at the bottom of the
+   window. Anything that sits down there adds --notice to its own space, so the card never covers it. */
+.cookies { position: fixed; z-index: 40; inset: auto 12px calc(12px + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; gap: 16px; padding: 14px 14px 14px 18px; border-radius: 14px; background: #fff; color: var(--ink); box-shadow: 0 10px 34px rgba(2, 13, 23, .4); }
+.cookies p { flex: 1; font-size: .95rem; line-height: 1.4; }
+.cookies a { font-weight: 600; white-space: nowrap; }
+.cookies .btn:hover { background: var(--flare); border-color: var(--flare); color: var(--ink); box-shadow: none; }
+@media (max-width: 400px) { .cookies { gap: 12px; padding: 10px 10px 10px 14px; } .cookies p { font-size: .88rem; } }
+@media (min-width: 681px) { .cookies { left: max(var(--gutter), calc((100vw - 1360px) / 2 + var(--gutter))); right: auto; max-width: 460px; } }
+@media print { .cookies { display: none; } }
+
 /* ---- paper ---- */
 .paper { max-width: none; background: var(--paper); color: var(--ink); padding-inline: max(var(--gutter), calc((100vw - 1360px) / 2 + var(--gutter))); }
 .open { padding-block: clamp(80px, 13vw, 180px) clamp(64px, 9vw, 130px); display: grid; gap: 32px; }
@@ -86,7 +97,7 @@ ol, ul { margin: 0; padding: 0; list-style: none; }
 .wall { width: 100%; }
 .wall canvas { display: block; width: 100%; cursor: crosshair; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 /* the count stays on screen while the wall scrolls past, so a cut and its effect are seen together */
-.fleet-dock { position: sticky; bottom: 0; z-index: 2; background: var(--ink); padding-block: 20px calc(18px + env(safe-area-inset-bottom, 0px)); }
+.fleet-dock { position: sticky; bottom: 0; z-index: 2; background: var(--ink); padding-block: 20px calc(18px + max(env(safe-area-inset-bottom, 0px), var(--notice, 0px))); }
 .fleet-panel { display: grid; gap: 10px 40px; align-items: center; }
 .fleet-count { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 16px; font-size: 1.15rem; }
 .fleet-count b { font: 900 clamp(3.4rem, 8vw, 7rem)/.9 Kanit, sans-serif; letter-spacing: -.015em; font-variant-numeric: tabular-nums; }
