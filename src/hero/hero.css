@@ -66,12 +66,23 @@
   touch-action: pan-y;
   -webkit-tap-highlight-color: transparent;
 }
+/* On a phone the head takes its own row between the greeting and the text, so nothing covers the
+   face, and the hero grows past the screen when it has to. The head is sized to show down to the
+   beard (the picture's last 7% is empty) before any scrolling. */
 @media (max-width: 820px) and (orientation: portrait) {
-  .lp-hero { --type: 29vw; --head-top: calc(var(--bar) + env(safe-area-inset-top, 0px) + var(--type) * 1.56); }
+  .lp-hero {
+    --type: 29vw;
+    --head-top: calc(var(--bar) + env(safe-area-inset-top, 0px) + var(--type) * 1.56);
+    --head: max(240px, min(92vw, 460px, (100svh - var(--head-top) - var(--notice, 0px)) / .93));
+    height: auto;
+    min-height: 100vh;
+    min-height: 100svh;
+  }
   .lp-heading { line-height: .94; }
   .lp-heading span { display: block; }
-  .hero-portrait-wrap { width: min(calc(100svh - var(--head-top) - 96px - var(--notice, 0px)), 116vw); }
-  .lp-bottom { flex-direction: column; align-items: stretch; gap: 1rem; margin-bottom: var(--notice, 0px); padding-top: 4rem; background: linear-gradient(transparent, var(--ink) 3.6rem); }
+  /* the heading is 1.88 of its font size tall, so this lifts the head to --head-top */
+  .hero-portrait-wrap { position: relative; top: auto; flex: none; width: var(--head); margin-top: calc(var(--type) * -.32); }
+  .lp-bottom { order: 1; flex-direction: column; align-items: stretch; gap: 1rem; margin-bottom: var(--notice, 0px); }
   .lp-line { max-width: 24em; margin: 0; }
   .contact-btn { text-align: center; }
 }
