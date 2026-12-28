@@ -1,4 +1,4 @@
-import { byId, num, reducedMotion, whenSeen } from './dom'
+import { byId, num, reducedMotion, showCount, whenSeen } from './dom'
 import { cellAt, hallOf, layoutFleet, MACHINES, type FleetLayout } from './fleetLayout'
 
 // One byte per machine, uploaded as a texture. The shader turns it into light.
@@ -36,7 +36,7 @@ void main(){
 
 export function startFleet() {
   const canvas = byId<HTMLCanvasElement>('fleet-wall')
-  const count = byId('fleet-count'), label = byId('fleet-label'), status = byId('fleet-status')
+  const count = byId('fleet-count'), guess = byId('fleet-guess'), status = byId('fleet-status')
   const toggle = byId<HTMLInputElement>('fleet-monitor')
   const gl = canvas.getContext('webgl', { antialias: false, alpha: true })
   if (!gl) {
@@ -159,10 +159,8 @@ export function startFleet() {
     } else if (down > 12) text = `Something happened near hall ${cutHall}.`
     else text = 'All halls are mining. Drag across the wall to cut the power.'
     // with nobody watching, the number on the wall is a guess
-    const shown = watching ? num(MACHINES - down) : num(MACHINES)
-    if (count.textContent !== shown) count.textContent = shown
-    const l = watching ? 'machines online' : 'machines online, we assume'
-    if (label.textContent !== l) label.textContent = l
+    showCount(count, watching ? MACHINES - down : MACHINES, MACHINES)
+    guess.hidden = watching
     if (text !== lastText) { lastText = text; status.textContent = text }
   }
 

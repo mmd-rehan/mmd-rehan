@@ -99,11 +99,21 @@ ol, ul { margin: 0; padding: 0; list-style: none; }
 /* the count stays on screen while the wall scrolls past, so a cut and its effect are seen together */
 .fleet-dock { position: sticky; bottom: 0; z-index: 2; background: var(--ink); padding-block: 20px calc(18px + max(env(safe-area-inset-bottom, 0px), var(--notice, 0px))); }
 .fleet-panel { display: grid; gap: 10px 40px; align-items: center; }
-.fleet-count { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 16px; font-size: 1.15rem; }
-.fleet-count b { font: 900 clamp(3.4rem, 8vw, 7rem)/.9 Kanit, sans-serif; letter-spacing: -.015em; font-variant-numeric: tabular-nums; }
+/* number and label share one line at every width; on a phone the number takes what the label leaves */
+.fleet-count { display: flex; align-items: baseline; gap: 16px; margin-bottom: 12px; font-size: 1.15rem; line-height: 1.15; white-space: nowrap; }
+.fleet-count b { font: 900 min(calc((100vw - 10.6rem) / 4.24), clamp(3.4rem, 8vw, 7rem))/.9 Kanit, sans-serif; letter-spacing: -.015em; }
+/* each slot is as wide as a 0, the widest figure in Kanit */
+.slots span { display: inline-block; width: .665em; text-align: center; white-space: pre; }
+.slots span:nth-last-child(4) { width: .25em; }
+#fleet-label { position: relative; }
+/* hangs below the label, so turning monitoring off moves nothing */
+#fleet-guess i { position: absolute; left: 0; top: 100%; font-style: normal; }
 .fleet-controls { display: flex; flex-wrap: wrap; gap: 12px clamp(12px, 2vw, 28px); }
 .fleet-controls .btn { padding-inline: 20px; }
 .fleet .switch input:checked + i { color: var(--ice); }
+/* room for the longest status message, so the panel never changes height while the count runs */
+@media (max-width: 560px) { .fleet-count { gap: 10px; font-size: 1rem; } .fleet-panel .say { min-height: 4.05em; } }
+@media (max-width: 374px) { .fleet-panel .say { min-height: 5.4em; } }
 @media (min-width: 960px) {
   .fleet-panel { grid-template-columns: 1fr auto; }
   .fleet-panel .say { grid-column: 1 / -1; max-width: none; min-height: 1.4em; }
