@@ -250,7 +250,7 @@ ol, ul { margin: 0; padding: 0; list-style: none; }
 .side h2 { max-width: 14ch; }
 .products { margin-top: clamp(40px, 6vw, 88px); display: grid; gap: 56px clamp(24px, 4vw, 64px); }
 .product { display: block; text-decoration: none; }
-.product img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: 0 0; border-radius: 6px; }
+.product img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: 0 0; border-radius: 6px; outline: 1px solid rgb(255 255 255 / .14); outline-offset: -1px; }
 .product h3 { margin: 20px 0 6px; font-size: clamp(1.8rem, 3vw, 2.8rem); }
 .product:hover h3 { text-decoration: underline; text-decoration-thickness: 3px; }
 .product p { max-width: 48ch; }
