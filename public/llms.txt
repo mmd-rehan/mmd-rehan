@@ -61,6 +61,7 @@ To start a project, email hi@mmd-rehan.com.
 
 ## Certificates
 
+- Docker Foundations Professional Certificate, Docker, Inc. and LinkedIn Learning, 2026.
 - Docker: Your First Project, LinkedIn Learning, 2026.
 - Learning Docker, LinkedIn Learning, 2026.
 - MongoDB CRUD Operations in Node.js, MongoDB Inc., 2025.
@@ -69,6 +70,9 @@ To start a project, email hi@mmd-rehan.com.
 
 ## Independent projects
 
+- [Slotorya](https://slotorya.com): appointment booking where visitors ask for a
+  time and the owner approves it. Requests never hold a time, and a time is
+  never booked twice (Next.js, NestJS, Prisma, MySQL, Redis, Docker).
 - [BulkGen](https://bulkgen.mmd-rehan.com): free, open-source (MIT) Chrome
   extension that runs bulk AI video generation in Google Flow, with a managed
   render queue, credit cap, retries, resume after reload and ordered downloads.
