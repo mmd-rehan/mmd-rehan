@@ -122,12 +122,17 @@ export function startLivingPortrait(els: PortraitElements): () => void {
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idxBuf); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx, gl.STATIC_DRAW)
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.clearColor(0, 0, 0, 0)
 
+  // The outer edge of the sheet is pinned. Nothing in step() slows an edge node down or pulls it
+  // back, so even a faint shove there would slide it for ever and drag the whole face with it.
+  const pinned = (k: number) => k < M || k >= count - M || k % M === 0 || k % M === N
+
   // a handful of skin: nodes near the point follow the hand, fully at the centre
   type Brush = { u: number; v: number; list: Array<[number, number, number, number]>; px: number; py: number }
   let brush: Brush | null = null
   function takeHold(u: number, v: number, radius = 0.22) {
     const list: Brush['list'] = []
     for (let k = 0; k < count; k++) {
+      if (pinned(k)) continue
       const dx = rest[k * 2] + ux[k] - u, dy = rest[k * 2 + 1] + uy[k] - v, w = Math.exp(-(dx * dx + dy * dy) / (radius * radius))
       if (w > 0.02) list.push([k, w, ux[k], uy[k]])
     }
@@ -173,6 +178,7 @@ export function startLivingPortrait(els: PortraitElements): () => void {
   // a shove from nowhere: sneezes, jolts, a fly landing
   function poke(u: number, v: number, dx: number, dy: number, radius = 0.09) {
     for (let k = 0; k < count; k++) {
+      if (pinned(k)) continue
       const ax = rest[k * 2] - u, ay = rest[k * 2 + 1] - v, w = Math.exp(-(ax * ax + ay * ay) / (radius * radius))
       vx[k] += dx * w; vy[k] += dy * w
     }
