@@ -12,18 +12,27 @@
 // React StrictMode and HMR can start and stop it freely. Browser only: call it from an effect.
 
 import { GAZE_CENTRE, HEAD_CENTRE, SPOT, zoneAt, type Zone } from './faceMap'
+import { createWaterBubble, type BubbleWords, type WaterBubble } from './waterBubble'
 
-/** The 59 pictures in public/portrait/{640,1024}/<name>.webp. */
+/** The 60 pictures in public/portrait/{640,1024}/<name>.webp. */
 export const PICTURES = [
   'left', 'closed', 'shock', 'tongue', 'right', 'downleft', 'upright', 'up', 'downright', 'down',
   'half', 'cross', 'angry', 'scrunch', 'winkr', 'winkl', 'raised', 'puff', 'laugh', 'yawn', 'grin',
   'kiss', 'cry', 'smug', 'scared', 'fish', 'blue', 'dizzy', 'blonde', 'pink', 'wind', 'sse', 'nnw',
   'ese', 'ene', 'wnw', 'ssw', 'wsw', 'ouch', 'deadpan', 'yawn1', 'yawn2', 'whistle1', 'nne', 'yawn4',
   'sneeze1', 'gum1', 'gum2', 'whistle2', 'sneeze2', 'gum3', 'gumpop', 'hearts', 'stars', 'snore',
-  'shy', 'sick', 'rest', 'upleft',
+  'shy', 'sick', 'rest', 'upleft', 'blow',
 ] as const
 
 export const pictureUrl = (name: string, width: 640 | 1024) => `/portrait/${width}/${name}.webp`
+
+/** What the bubble says to someone who has not been here before. */
+const HELLO: BubbleWords = { big: ['TAP', 'MY NOSE'], small: 'I dare you' }
+
+/** A first visit is one where the cookie notice has never been answered (public/cookie-notice.js). */
+function firstVisit() {
+  try { return localStorage.getItem('mmd-rehan.cookies') !== 'ok' && !sessionStorage.getItem('mmd-rehan.hello') } catch { return true }
+}
 
 export interface PortraitElements {
   wrap: HTMLElement
@@ -44,6 +53,8 @@ const EYEFILE: Record<string, string> = {
   w: 'left', wsw: 'wsw', sw: 'downleft', ssw: 'ssw', s: 'down', sse: 'sse', se: 'downright', ese: 'ese',
   half: 'half', closed: 'closed',
 }
+/** ms between opening his eyes and pursing his lips on a first visit */
+const WAKE = 450
 const HAIRS = ['pink', 'blue', 'blonde']
 
 const OVER = 1.7, N = 72, M = N + 1, SPAN = OVER / N, ORIGIN = 0.5 - OVER / 2
@@ -70,6 +81,7 @@ export function startLivingPortrait(els: PortraitElements): () => void {
 
   const gl = canvas.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: true })
   if (!gl) return () => {}
+  const first = firstVisit() && !(navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches
 
   // everything to undo on dispose
@@ -120,7 +132,19 @@ export function startLivingPortrait(els: PortraitElements): () => void {
   gl.enableVertexAttribArray(ad); gl.vertexAttribPointer(ad, 2, gl.FLOAT, false, 12, 0)
   gl.enableVertexAttribArray(as); gl.vertexAttribPointer(as, 1, gl.FLOAT, false, 12, 8)
   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, idxBuf); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, idx, gl.STATIC_DRAW)
+  // the bubble draws with its own program, so the sheet takes the canvas back afterwards
+  function sheetAgain() {
+    gl!.useProgram(pr)
+    gl!.bindBuffer(gl!.ARRAY_BUFFER, restBuf); gl!.enableVertexAttribArray(aa); gl!.vertexAttribPointer(aa, 2, gl!.FLOAT, false, 0, 0)
+    gl!.bindBuffer(gl!.ARRAY_BUFFER, dynBuf)
+    gl!.enableVertexAttribArray(ad); gl!.vertexAttribPointer(ad, 2, gl!.FLOAT, false, 12, 0)
+    gl!.enableVertexAttribArray(as); gl!.vertexAttribPointer(as, 1, gl!.FLOAT, false, 12, 8)
+  }
   gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.clearColor(0, 0, 0, 0)
+
+  // The outer edge of the sheet is pinned. Nothing in step() slows an edge node down or pulls it
+  // back, so even a faint shove there would slide it for ever and drag the whole face with it.
+  const pinned = (k: number) => k < M || k >= count - M || k % M === 0 || k % M === N
 
   // a handful of skin: nodes near the point follow the hand, fully at the centre
   type Brush = { u: number; v: number; list: Array<[number, number, number, number]>; px: number; py: number }
@@ -128,6 +152,7 @@ export function startLivingPortrait(els: PortraitElements): () => void {
   function takeHold(u: number, v: number, radius = 0.22) {
     const list: Brush['list'] = []
     for (let k = 0; k < count; k++) {
+      if (pinned(k)) continue
       const dx = rest[k * 2] + ux[k] - u, dy = rest[k * 2 + 1] + uy[k] - v, w = Math.exp(-(dx * dx + dy * dy) / (radius * radius))
       if (w > 0.02) list.push([k, w, ux[k], uy[k]])
     }
@@ -173,6 +198,7 @@ export function startLivingPortrait(els: PortraitElements): () => void {
   // a shove from nowhere: sneezes, jolts, a fly landing
   function poke(u: number, v: number, dx: number, dy: number, radius = 0.09) {
     for (let k = 0; k < count; k++) {
+      if (pinned(k)) continue
       const ax = rest[k * 2] - u, ay = rest[k * 2 + 1] - v, w = Math.exp(-(ax * ax + ay * ay) / (radius * radius))
       vx[k] += dx * w; vy[k] += dy * w
     }
@@ -226,6 +252,9 @@ export function startLivingPortrait(els: PortraitElements): () => void {
     sad: [['raised', 140, 500], ['cry', 240, 1500], ['shy', 200, 520]],
     wow: [['stars', 130, 1000], ['grin', 140, 640]],
     fly: 'fly', tug: 'tug', hair: 'hair',
+    // the first visit: he blows a bubble, watches it float, looks at you, and it bursts on him
+    hello: [['kiss', 130, 320], ['blow', 90, 1560, { call: now => bubble?.start(now) }], ['kiss', 110, 260], ['eye:s', 60, 1250], ['eye:rest', 60, 1900], ['eye:s', 60, 760],
+      ['shock', 50, 620, { call: now => bubble?.pop(now), jolt: [SPOT.mouth[0], SPOT.mouth[1], 0, -0.7, 0.3] }], ['laugh', 130, 1000]],
   }
   const ROTATION = ['yawn', 'shifty', 'gum', 'fly', 'flirt', 'roll', 'sneeze', 'hair', 'tug', 'cross', 'whistle', 'doze', 'cheeky', 'wow', 'sad']
   // what each part of him answers to
@@ -249,6 +278,8 @@ export function startLivingPortrait(els: PortraitElements): () => void {
   let handFrom: Vec = [1.4, 0.9], handTo: Vec = [1.4, 0.9], flyFrom: Vec = [1.4, 0], flyTo: Vec = [1.4, 0], moveT = 0, moveMs = 1
   let flyPos: Vec = [1.4, 0], visible = true
   const pullNow: Vec = [0, 0]
+  let bubble: WaterBubble | null = null, glass: HTMLImageElement | null = null, helloDue = Infinity
+  const greeting = () => act === ACTS.hello
 
   const fileOf = (cell: string) => (cell === 'rest' ? 'rest' : EYEFILE[cell])
   const setFace = (n: string, ms: number) => { logical = n; logicalMs = ms }
@@ -337,7 +368,7 @@ export function startLivingPortrait(els: PortraitElements): () => void {
     mx = e.clientX; my = e.clientY;[pu, pv] = toUv(mx, my)
     speed += Math.hypot(dx, dy) * 0.004
     wake(now)
-    if (act && !pressed && act !== ACTS.doze) endAct(); else if (act && act === ACTS.doze) { actI = act.length - 2; advance(now) }
+    if (greeting()) { /* a passing cursor does not stop the bubble, only a tap does */ } else if (act && !pressed && act !== ACTS.doze) endAct(); else if (act && act === ACTS.doze) { actI = act.length - 2; advance(now) }
     onHead = solid(pu, pv)
     const z = onHead ? zoneAt(pu, pv) : null
     if (z !== zone) { zone = z; zoneSince = now }
@@ -354,6 +385,7 @@ export function startLivingPortrait(els: PortraitElements): () => void {
   on(wrap, 'pointerdown', (e: PointerEvent) => {
     const now = performance.now(), [u, v] = toUv(e.clientX, e.clientY)
     if (!solid(u, v)) return
+    helloDue = Infinity; bubble?.pop(now) // he has been found
     wake(now); endAct(); pressed = true; downAt = now; downU = u; downV = v; takeHold(u, v)
     moodFace = null
     try { wrap.setPointerCapture(e.pointerId) } catch { /* pointer already gone */ }
@@ -416,6 +448,15 @@ export function startLivingPortrait(els: PortraitElements): () => void {
       if (!rotation.length) rotation = [...ROTATION]
       startAct(rotation.shift()!, now); lastInput = now; nextIdle = 30000 + Math.random() * 15000
       if (!awake) wake(now)
+    }
+
+    // a first visit: once he is awake, and only while his face is on screen
+    if (now > helloDue && !act && !pressed && bubble && scrollY < innerHeight * 0.3) {
+      if (!awake) { wake(now); helloDue = now + WAKE }
+      else {
+        helloDue = Infinity; moodFace = null; startAct('hello', now)
+        try { sessionStorage.setItem('mmd-rehan.hello', '1') } catch { /* then he may do it again */ }
+      }
     }
 
     // moving props
@@ -497,6 +538,10 @@ export function startLivingPortrait(els: PortraitElements): () => void {
     gl!.uniform1f(U.fade, Math.min(1, (now - fadeT) / fadeMs))
     gl!.uniform2f(U.lean, leanX, leanY)
     gl!.drawElements(gl!.TRIANGLES, idx.length, gl!.UNSIGNED_SHORT, 0)
+    if (bubble?.showing) {
+      bubble.draw(now, { faceA: tex[faceA] || tex.rest, faceB: tex[faceB] || tex.rest, fade: Math.min(1, (now - fadeT) / fadeMs), lean: [leanX, leanY] }, canvas)
+      sheetAgain()
+    }
   }
 
   // rest first (it is the hit map and the fallback's twin), then closed and half for the wake-up,
@@ -509,10 +554,24 @@ export function startLivingPortrait(els: PortraitElements): () => void {
     ready = true; tStart = performance.now(); last = tStart; raf = requestAnimationFrame(frame)
     const take = async (n: string) => { const img = await load(n); if (img) upload(n, img) }
     await take('closed'); await take('half')
+    if (first) {
+      // only what the bubble needs to begin; the faces it ends on follow while it grows
+      const [img] = await Promise.all([load('blow'), take('kiss'), document.fonts.load('900 100px Kanit').catch(() => null),
+        new Promise<void>(res => { const i = new Image(); i.onload = () => { glass = i; res() }; i.onerror = () => res(); i.src = '/portrait/bubble.webp' })])
+      if (disposed) return
+      if (img && glass) {
+        upload('blow', img)
+        bubble = createWaterBubble(gl, OVER, glass, HELLO, reduced)
+        sheetAgain()
+        // performance.now() counts from the moment the page was opened: he wakes, and the bubble leaves his lips at 2 s
+        helloDue = Math.max(performance.now(), 2000 - WAKE - 320)
+      }
+      for (const n of ['down', 'shock', 'laugh', 'sneeze1', 'sneeze2']) await take(n)
+    }
     // the other 56 weigh about 6 MB, so they wait for the rest of the page, and for someone who saves data they never load
     if ((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData) return
     if (document.readyState !== 'complete') await new Promise(r => addEventListener('load', r, { once: true }))
-    const names = PICTURES.filter(n => n !== 'rest' && n !== 'closed' && n !== 'half')
+    const names = PICTURES.filter(n => n !== 'rest' && n !== 'closed' && n !== 'half' && n !== 'blow' && !tex[n]) // 'blow' is only for a first visit
     let i = 0
     await Promise.all(Array.from({ length: 6 }, async () => { while (i < names.length && !disposed) await take(names[i++]) }))
   })()
@@ -524,6 +583,7 @@ export function startLivingPortrait(els: PortraitElements): () => void {
     undo.forEach(fn => fn())
     pending.forEach(img => { img.onload = img.onerror = null; img.src = '' }); pending.clear()
     for (const name in tex) gl.deleteTexture(tex[name])
+    bubble?.dispose()
     gl.deleteBuffer(restBuf); gl.deleteBuffer(dynBuf); gl.deleteBuffer(idxBuf)
     gl.detachShader(pr, vs); gl.detachShader(pr, fs); gl.deleteShader(vs); gl.deleteShader(fs); gl.deleteProgram(pr)
     gl.clear(gl.COLOR_BUFFER_BIT)

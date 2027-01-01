@@ -1,5 +1,5 @@
 /* Where things are on Rehan's face, in 0..1 picture space (u right, v down), measured on
-   public/portrait/1024/rest.webp. Every one of the 59 pictures is pixel-aligned to it,
+   public/portrait/1024/rest.webp. Every one of the 60 pictures is pixel-aligned to it,
    so one map serves them all. */
 
 export type Zone = 'hair' | 'brow' | 'eyeL' | 'eyeR' | 'nose' | 'mouth' | 'cheek' | 'chin'
