@@ -250,17 +250,38 @@ ol, ul { margin: 0; padding: 0; list-style: none; }
 .side h2 { max-width: 14ch; }
 .products { margin-top: clamp(40px, 6vw, 88px); display: grid; gap: 56px clamp(24px, 4vw, 64px); }
 .product { display: block; text-decoration: none; }
-.product img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: 0 0; border-radius: 6px; outline: 1px solid rgb(255 255 255 / .14); outline-offset: -1px; }
+/* One drawing per product, all in this page's own colours. Dashed means not there yet, solid means done.
+   Pointing at a product finishes the one step its drawing is about. */
+.art { display: grid; place-items: center; aspect-ratio: 3 / 2; border-radius: 6px; overflow: hidden; }
+.art svg { display: block; width: 100%; height: 100%; }
+.art.flare { background: var(--flare); }
+.art.mint { background: var(--mint); }
+.art.ice { background: var(--ice); }
+.art.ember { background: var(--ember); }
+.art.sea { background: var(--sea); }
+.art .tick { opacity: 0; }
+.art .next { transform-box: fill-box; transform-origin: center; }
+.art .done { transform-box: fill-box; transform: scaleX(.45); }
+.art :is(.yes rect, .tick, .next, .done, .call, .bars) { transition: .35s cubic-bezier(.2, .8, .2, 1); transition-property: transform, opacity, fill; }
+.product:is(:hover, :focus-visible) .yes rect { fill: var(--ink); }
+.product:is(:hover, :focus-visible) .tick { opacity: 1; }
+.product:is(:hover, :focus-visible) .next { transform: translateY(94px) rotate(34deg); }
+.product:is(:hover, :focus-visible) .done { transform: none; }
+.product:is(:hover, :focus-visible) .call { transform: translateX(136px); }
+.product:is(:hover, :focus-visible) .bars { transform: translateY(-12px); }
+@media (prefers-reduced-motion: reduce) { .art * { transition: none !important; } }
 .product h3 { margin: 20px 0 6px; font-size: clamp(1.8rem, 3vw, 2.8rem); }
 .product:hover h3 { text-decoration: underline; text-decoration-thickness: 3px; }
 .product p { max-width: 48ch; }
 @media (min-width: 860px) {
   .products { grid-template-columns: repeat(12, minmax(0, 1fr)); }
   .product.lead { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: end; }
-  .product.lead img { grid-column: span 7; }
-  .product.lead div { grid-column: span 5; }
+  .product.lead .art { grid-column: span 7; }
+  .product.lead .words { grid-column: span 5; }
   .product:nth-child(4n + 2), .product:nth-child(4n + 5):not(.lead) { grid-column: span 7; }
-  .product:nth-child(4n + 3), .product:nth-child(4n) { grid-column: span 5; align-self: end; }
+  .product:nth-child(4n + 3), .product:nth-child(4n) { grid-column: span 5; }
+  /* wide and narrow panels in a row share one height */
+  .art { aspect-ratio: auto; height: clamp(280px, 30vw, 430px); }
 }
 .more { margin-top: 72px; display: grid; gap: 20px 56px; }
 .more :is(a, b) { font-weight: 600; }
