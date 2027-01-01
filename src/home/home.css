@@ -256,8 +256,11 @@ ol, ul { margin: 0; padding: 0; list-style: none; }
 .product p { max-width: 48ch; }
 @media (min-width: 860px) {
   .products { grid-template-columns: repeat(12, minmax(0, 1fr)); }
-  .product:nth-child(4n + 1), .product:nth-child(4n) { grid-column: span 7; }
-  .product:nth-child(4n + 2), .product:nth-child(4n + 3) { grid-column: span 5; align-self: end; }
+  .product.lead { grid-column: 1 / -1; display: grid; grid-template-columns: subgrid; align-items: end; }
+  .product.lead img { grid-column: span 7; }
+  .product.lead div { grid-column: span 5; }
+  .product:nth-child(4n + 2), .product:nth-child(4n + 5):not(.lead) { grid-column: span 7; }
+  .product:nth-child(4n + 3), .product:nth-child(4n) { grid-column: span 5; align-self: end; }
 }
 .more { margin-top: 72px; display: grid; gap: 20px 56px; }
 .more :is(a, b) { font-weight: 600; }
